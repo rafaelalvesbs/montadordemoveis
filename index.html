@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Montador de Móveis em Fortaleza | Profissional e Rápido</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --primary-dark: #1a252f;
+            --accent: #e67e22; 
+            --accent-dark: #d35400;
+            --text: #333;
+            --bg: #f4f7f6;
+            --white: #fff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.85)), url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: var(--white);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 1.8rem; margin: 0 0 10px 0; text-transform: uppercase; }
+        .hero p { font-size: 1.1rem; margin: 0; opacity: 0.9; }
+
+        .container {
+            width: 92%;
+            max-width: 500px;
+            margin: -30px auto 30px auto;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .container h2 { margin: 0 0 20px 0; color: var(--primary); text-align: center; font-size: 1.4rem; }
+
+        label { font-weight: bold; display: block; margin-top: 12px; margin-bottom: 5px; font-size: 14px; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: none; }
+
+        button {
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover { background-color: var(--accent-dark); transform: translateY(-2px); }
+
+        .vantagens { width: 92%; max-width: 800px; margin: 30px auto; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+        .vantagens img { width: 100%; height: 250px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+        @media (max-width: 600px) {
+            .vantagens { grid-template-columns: 1fr; }
+            .vantagens img { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Montagem de Móveis<br>em Fortaleza</h1>
+        <p>Montagem técnica, rápida e com garantia de fábrica.</p>
+    </section>
+
+    <div class="container">
+        <h2>Solicite seu Orçamento</h2>
+        <form id="formMontador">
+            <label>Nome:</label>
+            <input type="text" id="nome" placeholder="Seu nome" autocomplete="off" required>
+            
+            <label>Bairro:</label>
+            <input type="text" id="bairro" placeholder="Seu bairro" autocomplete="off" required>
+
+            <label>Tipo de Móvel:</label>
+            <select id="tipoMovel">
+                <option value="Guarda-roupa (Simples)">Guarda-roupa (Simples)</option>
+                <option value="Guarda-roupa (Com Espelho/Portas de Correr)">Guarda-roupa (Com Espelho/Portas de Correr)</option>
+                <option value="Cama de Casal/Solteiro">Cama de Casal / Solteiro</option>
+                <option value="Berço ou Cama Infantil">Berço ou Cama Infantil</option>
+                <option value="Painel de TV">Painel de TV</option>
+                <option value="Rack ou Estante">Rack ou Estante</option>
+                <option value="Mesa de Escritório/Computador">Mesa de Escritório / Computador</option>
+                <option value="Mesa de Jantar com Cadeiras">Mesa de Jantar com Cadeiras</option>
+                <option value="Cômoda ou Gaveteiro">Cômoda ou Gaveteiro</option>
+                <option value="Armário de Cozinha (Aéreo ou Balcão)">Armário de Cozinha (Aéreo ou Balcão)</option>
+                <option value="Outro">Outro</option>
+            </select>
+
+            <label>Precisa desmontar móvel antigo?</label>
+            <select id="desmontagem">
+                <option value="Não">Não</option>
+                <option value="Sim">Sim, preciso</option>
+            </select>
+            
+            <label>Descrição (Opcional):</label>
+            <textarea id="descricao" placeholder="Ex: Marca do móvel ou observações" rows="2" autocomplete="off"></textarea>
+            
+            <button type="button" onclick="enviarWhatsApp()">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="20" alt="WhatsApp">
+                Orçar via WhatsApp
+            </button>
+        </form>
+    </div>
+
+    <section class="vantagens">
+        <img src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=600&q=80" alt="Montador montando móvel">
+        <div class="vantagens-texto">
+            <h3>Por que contratar um profissional?</h3>
+            <ul>
+                <li><strong>Rapidez:</strong> Montagem eficiente sem danificar peças.</li>
+                <li><strong>Ferramentas certas:</strong> Acabamento de primeira linha.</li>
+                <li><strong>Segurança:</strong> Garantia de móvel bem nivelado.</li>
+                <li><strong>Limpeza:</strong> Deixo o ambiente organizado após o serviço.</li>
+            </ul>
+        </div>
+    </section>
+
+    <script>
+        function enviarWhatsApp() {
+            var numeroWhatsApp = "5588999428778"; 
+            var nome = document.getElementById("nome").value;
+            var bairro = document.getElementById("bairro").value;
+            var tipoMovel = document.getElementById("tipoMovel").value;
+            var desmontagem = document.getElementById("desmontagem").value;
+            var descricao = document.getElementById("descricao").value;
+
+            if (nome === "" || bairro === "") {
+                alert("Por favor, preencha nome e bairro.");
+                return;
+            }
+
+            var texto = "Olá! Gostaria de um orçamento de montagem.%0A%0A" +
+                        "Nome: " + encodeURIComponent(nome) + "%0A" +
+                        "Bairro: " + encodeURIComponent(bairro) + "%0A" +
+                        "Móvel: " + encodeURIComponent(tipoMovel) + "%0A" +
+                        "Desmontagem: " + encodeURIComponent(desmontagem) + "%0A" +
+                        "Detalhes: " + encodeURIComponent(descricao);
+
+            window.location.href = "https://api.whatsapp.com/send?phone=" + numeroWhatsApp + "&text=" + texto;
+        }
+    </script>
+</body>
+</html>
